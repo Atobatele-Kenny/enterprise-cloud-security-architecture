@@ -1,0 +1,21 @@
+title: CloudTrail Logging Configuration Change
+id: 728c82b9-22e4-4f71-84ef-74a647d0e563
+status: experimental
+description: Review successful changes to CloudTrail logging configuration.
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: cloudtrail.amazonaws.com
+    eventName:
+      - StopLogging
+      - DeleteTrail
+      - UpdateTrail
+      - PutEventSelectors
+  filter_error:
+    errorCode|exists: true
+  condition: selection and not filter_error
+falsepositives:
+  - Authorised maintenance
+level: high
