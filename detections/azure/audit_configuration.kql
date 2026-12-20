@@ -1,0 +1,5 @@
+// Review successful activity-log diagnostic setting changes.
+AzureActivity
+| where OperationNameValue in~ ("Microsoft.Insights/diagnosticSettings/delete", "Microsoft.Insights/diagnosticSettings/write")
+| where ActivityStatusValue in~ ("Success", "Succeeded")
+| project TimeGenerated, Caller, OperationNameValue, ResourceId, CorrelationId
